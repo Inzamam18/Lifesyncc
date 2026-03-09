@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeSync Agent - Autonomous AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .nav-link.active { background-color: #4f46e5; color: white; shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4); }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="flex min-h-screen">
+        <aside class="w-64 border-r border-slate-800 p-6 hidden md:flex flex-col">
+            <div class="flex items-center space-x-3 mb-10">
+                <div class="bg-indigo-600 p-2 rounded-lg"><i data-lucide="bot" class="text-white"></i></div>
+                <span class="text-xl font-bold tracking-tight text-white">LifeSync</span>
+            </div>
+            <nav class="space-y-2 flex-1">
+                <button onclick="showPage('dashboard')" id="nav-dashboard" class="nav-link active w-full flex items-center space-x-3 p-3 text-slate-400 hover:bg-slate-800 rounded-xl transition">
+                    <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+                </button>
+                <button onclick="showPage('tracker')" id="nav-tracker" class="nav-link w-full flex items-center space-x-3 p-3 text-slate-400 hover:bg-slate-800 rounded-xl transition">
+                    <i data-lucide="activity"></i><span>Tracker</span>
+                </button>
+                <button onclick="showPage('planner')" id="nav-planner" class="nav-link w-full flex items-center space-x-3 p-3 text-slate-400 hover:bg-slate-800 rounded-xl transition">
+                    <i data-lucide="calendar"></i><span>Planner</span>
+                </button>
+            </nav>
+            <div class="mt-auto p-4 glass rounded-2xl flex items-center space-x-3">
+                <div class="w-8 h-8 bg-indigo-500 rounded-full flex items-center justify-center font-bold text-xs text-white">IK</div>
+                <div>
+                    <p class="text-xs font-bold">Inzamam Khan</p>
+                    <p class="text-[10px] text-slate-500">Pro Agent Active</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto">
+            <header class="h-20 border-b border-slate-800 flex items-center justify-between px-8 sticky top-0 bg-[#0f172a]/80 backdrop-blur-md z-50">
+                <h2 id="page-title" class="text-lg font-medium text-slate-400">Dashboard</h2>
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+                        <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                        <span class="text-xs font-mono text-emerald-500">AGENT ONLINE</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-8 max-w-6xl mx-auto">
+                
+                <section id="dashboard" class="page active space-y-8">
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <h1 class="text-3xl font-bold text-white">System Status</h1>
+                            <p class="text-slate-400">AI has analyzed your last 24 hours.</p>
+                        </div>
+                        <div class="bg-amber-500/10 border border-amber-500/20 px-4 py-2 rounded-full text-amber-500 text-xs font-bold">
+                            MODERATE BURNOUT RISK
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="glass p-6 rounded-2xl hover:border-indigo-500 transition cursor-default">
+                            <div class="flex justify-between text-slate-400 mb-2"><span class="text-xs uppercase font-bold">Sleep</span><i data-lucide="moon" size="16"></i></div>
+                            <h3 class="text-2xl font-bold">7.2h</h3>
+                            <p class="text-[10px] text-emerald-400 mt-2">↑ 4% from avg</p>
+                        </div>
+                        <div class="glass p-6 rounded-2xl hover:border-indigo-500 transition cursor-default">
+                            <div class="flex justify-between text-slate-400 mb-2"><span class="text-xs uppercase font-bold">Study</span><i data-lucide="book-open" size="16"></i></div>
+                            <h3 class="text-2xl font-bold">5.5h</h3>
+                            <p class="text-[10px] text-slate-500 mt-2">Target: 6.0h</p>
+                        </div>
+                        <div class="glass p-6 rounded-2xl hover:border-indigo-500 transition cursor-default">
+                            <div class="flex justify-between text-slate-400 mb-2"><span class="text-xs uppercase font-bold">Stress</span><i data-lucide="brain" size="16"></i></div>
+                            <h3 class="text-2xl font-bold text-amber-400">Medium</h3>
+                            <p class="text-[10px] text-slate-500 mt-2">Take a 10m break</p>
+                        </div>
+                        <div class="glass p-6 rounded-2xl hover:border-indigo-500 transition cursor-default">
+                            <div class="flex justify-between text-slate-400 mb-2"><span class="text-xs uppercase font-bold">Savings</span><i data-lucide="indian-rupee" size="16"></i></div>
+                            <h3 class="text-2xl font-bold text-emerald-400">₹450</h3>
+                            <p class="text-[10px] text-slate-500 mt-2">Telecom optimization</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-2 glass p-6 rounded-3xl">
+                            <h4 class="font-bold mb-6">Performance Analytics</h4>
+                            <canvas id="performanceChart" height="150"></canvas>
+                        </div>
+                        <div class="bg-indigo-600 rounded-3xl p-6 text-white relative overflow-hidden flex flex-col justify-between">
+                            <i data-lucide="sparkles" class="absolute -right-4 -top-4 w-24 h-24 opacity-20"></i>
+                            <div>
+                                <h4 class="text-xl font-bold">AI Suggestion</h4>
+                                <p class="mt-4 text-indigo-100 text-sm leading-relaxed">
+                                    Your data usage spikes at 11 PM. Switching to the <b>Night-Owl</b> add-on will save you ₹120 this week.
+                                </p>
+                            </div>
+                            <button class="w-full bg-white text-indigo-600 font-bold py-3 rounded-xl mt-6 hover:shadow-lg transition">Apply Optimization</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="tracker" class="page space-y-6">
+                    <div class="max-w-xl mx-auto glass p-8 rounded-3xl">
+                        <h2 class="text-2xl font-bold mb-6">Daily Metric Sync</h2>
+                        <div class="space-y-6">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="text-xs text-slate-400 uppercase font-bold">Study Hours</label>
+                                    <input type="number" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 mt-1 outline-none focus:border-indigo-500" placeholder="0">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-slate-400 uppercase font-bold">Sleep Hours</label>
+                                    <input type="number" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 mt-1 outline-none focus:border-indigo-500" placeholder="0">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 uppercase font-bold">Mood Tracker</label>
+                                <div class="flex justify-between mt-2 p-4 bg-slate-900 rounded-2xl">
+                                    <button class="text-2xl hover:scale-125 transition">😢</button>
+                                    <button class="text-2xl hover:scale-125 transition">😕</button>
+                                    <button class="text-2xl hover:scale-125 transition">😐</button>
+                                    <button class="text-2xl hover:scale-125 transition">🙂</button>
+                                    <button class="text-2xl hover:scale-125 transition">🤩</button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 uppercase font-bold">Stress Level (1-5)</label>
+                                <input type="range" min="1" max="5" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500 mt-4">
+                            </div>
+                            <button onclick="simulateSave()" id="saveBtn" class="w-full bg-indigo-600 py-4 rounded-xl font-bold text-white hover:bg-indigo-500 transition flex items-center justify-center space-x-2">
+                                <i data-lucide="save" size="20"></i><span>Sync with AI Agent</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="planner" class="page space-y-6">
+                    <div class="flex items-center justify-between glass p-6 rounded-2xl border-l-4 border-indigo-500">
+                        <div>
+                            <p class="text-xs text-indigo-400 font-bold uppercase tracking-widest">Active Goal</p>
+                            <h3 class="text-xl font-bold">Master React & AI Integrations</h3>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold">34%</p>
+                            <p class="text-xs text-slate-500">Completion</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="glass p-5 rounded-2xl flex items-start space-x-4">
+                            <div class="bg-indigo-500/20 p-2 rounded-lg text-indigo-400"><i data-lucide="check-circle-2"></i></div>
+                            <div>
+                                <h5 class="font-bold">Week 1: UI Fundamentals</h5>
+                                <p class="text-sm text-slate-400 mt-1">Completed Tailwind CSS and basic Layouts.</p>
+                            </div>
+                        </div>
+                        <div class="glass p-5 rounded-2xl flex items-start space-x-4 border-l-4 border-amber-500">
+                            <div class="bg-amber-500/20 p-2 rounded-lg text-amber-400"><i data-lucide="clock"></i></div>
+                            <div class="flex-1">
+                                <div class="flex justify-between items-start">
+                                    <h5 class="font-bold">Week 2: Advanced State Management</h5>
+                                    <span class="bg-amber-500/20 text-amber-500 text-[10px] px-2 py-1 rounded">IN PROGRESS</span>
+                                </div>
+                                <div class="mt-4 p-3 bg-slate-900/50 rounded-xl border border-slate-700 italic text-xs text-slate-400">
+                                    "Agent AI: I've shifted 2 tasks to next week to prevent burnout detected in your stress metrics."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Page Switching Logic
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('nav-' + pageId).classList.add('active');
+            
+            // Update Header
+            document.getElementById('page-title').innerText = pageId.charAt(0).toUpperCase() + pageId.slice(1);
+        }
+
+        // Save Simulation
+        function simulateSave() {
+            const btn = document.getElementById('saveBtn');
+            const originalContent = btn.innerHTML;
+            btn.innerHTML = `<div class="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"></div>`;
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = `<i data-lucide="check" size="20"></i><span>Data Synced!</span>`;
+                lucide.createIcons();
+                btn.classList.replace('bg-indigo-600', 'bg-emerald-600');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                    btn.classList.replace('bg-emerald-600', 'bg-indigo-600');
+                    lucide.createIcons();
+                    showPage('dashboard');
+                }, 2000);
+            }, 1500);
+        }
+
+        // Chart.js Configuration
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Productivity',
+                    data: [65, 59, 80, 81, 56, 55, 70],
+                    borderColor: '#6366f1',
+                    backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointRadius: 4
+                }, {
+                    label: 'Stress Level',
+                    data: [30, 40, 75, 50, 40, 30, 20],
+                    borderColor: '#f59e0b',
+                    borderDash: [5, 5],
+                    fill: false,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { grid: { color: '#1e293b' }, ticks: { color: '#64748b' } },
+                    x: { grid: { display: false }, ticks: { color: '#64748b' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
